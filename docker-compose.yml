@@ -1,0 +1,16 @@
+services:
+  task-manager:
+    build: .
+    container_name: task-manager
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/server/data/tasks.db
+    volumes:
+      - task_manager_data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  task_manager_data:
