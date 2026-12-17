@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Task Manager — จัดการงาน ติดตามสถานะ และวันครบกำหนด">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <h1>Task Manager</h1>
+          <p class="subtitle">จัดการงาน ติดตามสถานะ และวันครบกำหนด</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel form-panel" id="form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">เพิ่มงานใหม่</h2>
+      <form id="task-form" novalidate>
+        <div class="field">
+          <label for="title">ชื่องาน <span class="required" aria-hidden="true">*</span></label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            maxlength="200"
+            required
+            autocomplete="off"
+            placeholder="เช่น ออกแบบหน้า Dashboard"
+          >
+        </div>
+
+        <div class="field">
+          <label for="description">รายละเอียด</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            maxlength="2000"
+            placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ)"
+          ></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="status">สถานะ</label>
+            <select id="status" name="status">
+              <option value="todo">To Do</option>
+              <option value="in_progress">กำลังทำ</option>
+              <option value="done">เสร็จแล้ว</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="due_date">วันครบกำหนด</label>
+            <input id="due_date" name="due_date" type="date">
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">เพิ่มงาน</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-ghost" hidden>ยกเลิกการแก้ไข</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">รายการงาน <span id="task-count" class="count"></span></h2>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="กรองตามสถานะ">
+          <button type="button" class="chip is-active" data-filter="" aria-pressed="true">ทั้งหมด</button>
+          <button type="button" class="chip" data-filter="todo" aria-pressed="false">To Do</button>
+          <button type="button" class="chip" data-filter="in_progress" aria-pressed="false">กำลังทำ</button>
+          <button type="button" class="chip" data-filter="done" aria-pressed="false">เสร็จแล้ว</button>
+        </div>
+
+        <div class="toolbar-row">
+          <label for="sort" class="visually-hidden">เรียงลำดับ</label>
+          <select id="sort" class="sort-select">
+            <option value="created_at:desc">สร้างล่าสุดก่อน</option>
+            <option value="created_at:asc">สร้างเก่าสุดก่อน</option>
+            <option value="due_date:asc">กำหนดใกล้สุดก่อน</option>
+            <option value="due_date:desc">กำหนดไกลสุดก่อน</option>
+          </select>
+          <button type="button" id="clear-filters" class="btn btn-ghost btn-sm" hidden>ล้างตัวกรอง</button>
+        </div>
+      </div>
+
+      <div id="list-status" class="state" aria-live="polite"></div>
+      <ul id="task-list" class="task-list" hidden></ul>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task-card">
+      <div class="task-main">
+        <div class="task-top">
+          <h3 class="task-title"></h3>
+          <span class="badge"></span>
+        </div>
+        <p class="task-description" hidden></p>
+        <div class="task-meta">
+          <span class="due" hidden></span>
+          <span class="created"></span>
+        </div>
+      </div>
+      <div class="task-actions">
+        <label class="status-select-label">
+          <span class="visually-hidden">เปลี่ยนสถานะ</span>
+          <select class="status-select"></select>
+        </label>
+        <button type="button" class="btn btn-sm btn-secondary edit-btn">แก้ไข</button>
+        <button type="button" class="btn btn-sm btn-danger delete-btn">ลบ</button>
+      </div>
+    </li>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
